@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyMap - Destinasi Kecantikan Oro-Oro Dowo</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">✨ BeautyMap</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#directory" class="nav-link">Directory</a></li>
+                <li><a href="#maps" class="nav-link">Maps</a></li>
+                <li><a href="#tools" class="nav-link">Tools</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="loading-animation" id="loadingScreen">
+        <div class="logo" style="animation: float 2s infinite ease-in-out">BeautyMap</div>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="logo">✨ The Beauty Map</div>
+            <h1 style="font-weight: 300; letter-spacing: 2px;">Kelurahan Oro-Oro Dowo, Malang</h1>
+            <p style="opacity: 0.8; margin-top: 10px;">Temukan standar kecantikan baru di sekitar Anda</p>
+        </div>
+    </section>
+
+
+    <div class="container" id="about">
+        <div class="info-box reveal">
+            <h3 style="color: var(--accent); margin-bottom: 15px; font-family: 'Playfair Display';">Tentang Pemetaan Ini
+            </h3>
+            <p style="opacity: 0.8; font-size: 0.95rem;">
+                <b>BeautyMap</b> adalah proyek sistem informasi geografis (Web GIS) yang dirancang untuk memetakan dan
+                menyajikan informasi detail mengenai persebaran klinik kecantikan di Kelurahan Oro-Oro Dowo, Malang.
+                Projek ini bertujuan memudahkan akses informasi layanan estetika premium melalui platform peta
+                interaktif yang modern dan user-friendly.
+            </p>
+            <div
+                style="margin-top: 25px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                <div>
+                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 0.9rem;"><i
+                            class="fas fa-bullseye"></i> Tujuan</h4>
+                    <p style="font-size: 0.85rem; opacity: 0.7;">Menyediakan visualisasi data spasial klinik kecantikan
+                        yang akurat untuk memudahkan navigasi masyarakat.</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--primary); margin-bottom: 8px; font-size: 0.9rem;"><i
+                            class="fas fa-check-double"></i> Manfaat</h4>
+                    <p style="font-size: 0.85rem; opacity: 0.7;">Membantu pencarian fasilitas kecantikan yang tepat
+                        secara efisien serta mendukung pengembangan potensi ekonomi lokal.</p>
+                </div>
+            </div>
+        </div>
+        <br> <br>
+
+        <div class="stats-grid reveal">
+            <div class="stat-item">
+                <h4>10</h4>
+                <p>Klinik Premium Terdata</p>
+            </div>
+            <div class="stat-item">
+                <h4>50+</h4>
+                <p>Layanan Spesialis</p>
+            </div>
+            <div class="stat-item">
+                <h4>GIS</h4>
+                <p>Akurasi Data Spasial</p>
+            </div>
+        </div>
+
+
+        <h2 class="section-title reveal" id="directory">Premium Directory</h2>
+        <!-- <div class="search-container">
+            <input type="text" class="search-input" id="clinicSearch"
+                placeholder="Cari klinik atau layanan (ex: Laser, Facial)...">
+        </div> -->
+
+        <div class="slider-wrapper">
+            <div class="clinic-grid" id="clinicGrid">
+                <div class="clinic-card reveal" data-name="Naavagreen">
+                    <span class="clinic-badge">Klinik Perawatan Kulit</span>
+                    <h3>Naavagreen Natural Skin Care</h3>
+                    <p>Solusi perawatan kulit terpercaya dengan produk kecantikan alami.</p>
+                    <ul class="clinic-info">
+                        <li><i class="fas fa-star"></i> 4.6 </li>
+                        <li><i class="fas fa-clock"></i> Senin - Minggu: 09:00 - 19:00</li>
+                    </ul>
+                    <a href="https://maps.app.goo.gl/4SQoPigZsWvdXznb9" target="_blank" class="btn-maps">Buka
+                        Lokasi</a>
+                </div>
+
+                <div class="clinic-card reveal" data-name="Xrista">
+                    <span class="clinic-badge">Ahli Estetika</span>
+                    <h3>Xrista Skin Lab</h3>
+                    <p>New you new experience. One person one room bareng Xrista.</p>
+                    <ul class="clinic-info">
+                        <li><i class="fas fa-star"></i> 4.9 </li>
+                        <li><i class="fas fa-clock"></i> Senin - Minggu: 09:00 - 19:00</li>
+                    </ul>
+                    <a href="https://maps.app.goo.gl/BCCTbTuhzq3NtnJ27" target="_blank" class="btn-maps">Buka
+                        Lokasi</a>
+                </div>
+
+                <div class="clinic-card reveal" data-name="Sozo">
+                    <span class="clinic-badge">Klinik Perawatan Kulit</span>
+                    <h3>Sozo Skin Clinic</h3>
+                    <p>Klinik Kecantikan Terdekat Dari Rumahmu. Atasi Berbagai Masalah Kulit dan Wajah.</p>
+                    <ul class="clinic-info">
+                        <li><i class="fas fa-star"></i> 4.8 </li>
+                        <li><i class="fas fa-clock"></i> Senin - Minggu: 10:00 - 20:00</li>
+                    </ul>
+                    <a href="https://maps.app.goo.gl/76wZi396zEYQmf8U8" target="_blank" class="btn-maps">Buka
+                        Lokasi</a>
+                </div>
+
+                <div class="clinic-card reveal" data-name="Emdee">
+                    <span class="clinic-badge">klinik Perawatan Kulit</span>
+                    <h3>Emdee Easy</h3>
+                    <p>Cantik Jadi Easy.
+                    </p>
+                    <ul class="clinic-info">
+                        <li><i class="fas fa-star"></i> 5.0 </li>
+                        <li><i class="fas fa-clock"></i> Senin - Minggu: 09:00 - 19:00</li>
+                    </ul>
+                    <a href="https://maps.app.goo.gl/X4atmp6mZfHJcncSA" target="_blank" class="btn-maps">Buka
+                        Lokasi</a>
+                </div>
+
+                <div class="clinic-card reveal" data-name="Bening">
+                    <span class="clinic-badge">Ahli Estetika</span>
+                    <h3>Bening's Clinic Malang</h3>
+                    <p>Rasakan perubahan kulit yang bisa kamu dapatkan hasilnya disini.</p>
+                    <ul class="clinic-info">
+                        <li><i class="fas fa-star"></i> 4.9 </li>
+                        <li><i class="fas fa-clock"></i> Senin - Minggu: 09:00 - 19:00</li>
+                    </ul>
+                    <a href="https://maps.app.goo.gl/KgTH8Pvir91Y81fL6" target="_blank" class="btn-maps">Buka
+                        Lokasi</a>
+                </div>
+
+                <div class="clinic-card reveal" data-name="MS Glow">
+                    <span class="clinic-badge">Klinik Perawatan Kulit</span>
+                    <h3>MS Glow Aesthetic</h3>
+                    <p>Sempurnakan pengalaman merawat kulit wajah & tubuhmu dengan teknologi terbaik.</p>
+                    <ul class="clinic-info">
+                        <li><i class="fas fa-star"></i> 4.7 </li>
+                        <li><i class="fas fa-clock"></i> Senin - Minggu: 09:00 - 20:00</li>
+                    </ul>
+                    <a href="https://maps.app.goo.gl/UF7ypFfHfm2JY8y49" target="_blank" class="btn-maps">Buka
+                        Lokasi</a>
+                </div>
+
+                <div class="clinic-card reveal" data-name="MelVal">
+                    <span class="clinic-badge">Klinik Perawatan Kulit</span>
+                    <h3>MelVal Labskin</h3>
+                    <p>Pelopor perawatan infus whitening di Indonesia.</p>
+                    <ul class="clinic-info">
+                        <li><i class="fas fa-star"></i> 4.9 </li>
+                        <li><i class="fas fa-clock"></i> Senin - Minggu: 09:00 - 20:00</li>
+                    </ul>
+                    <a href="https://maps.app.goo.gl/53FyvZQX7FtikLQx5" target="_blank" class="btn-maps">Buka
+                        Lokasi</a>
+                </div>
+
+                <div class="clinic-card reveal" data-name="Prossi">
+                    <span class="clinic-badge">Klinik Perawatan Kulit</span>
+                    <h3>Prossi Clinic</h3>
+                    <p>Slimming Glowing No Pusing.</p>
+                    <ul class="clinic-info">
+                        <li><i class="fas fa-star"></i> 5.0 </li>
+                        <li><i class="fas fa-clock"></i> Senin - Minggu: 09:30 - 20:00</li>
+                    </ul>
+                    <a href="https://maps.app.goo.gl/UxBGEUfh9gqbamEN8" target="_blank" class="btn-maps">Buka
+                        Lokasi</a>
+                </div>
+
+                <div class="clinic-card reveal" data-name="Haven">
+                    <span class="clinic-badge">Klinik Perawatan Kulit</span>
+                    <h3>Haven Light Clinic </h3>
+                    <p>Miliki kulit wajah yang cantik bersama Haven Light Clinic</p>
+                    <ul class="clinic-info">
+                        <li><i class="fas fa-star"></i> 4.9 </li>
+                        <li><i class="fas fa-clock"></i> Senin - Minggu: 09:00 - 22:00</li>
+                    </ul>
+                    <a href="https://maps.app.goo.gl/nfqHwKHTxjEMnbYR7" target="_blank" class="btn-maps">Buka
+                        Lokasi</a>
+                </div>
+
+                <div class="clinic-card reveal" data-name="Erha">
+                    <span class="clinic-badge">Klinik Perawatan Kulit</span>
+                    <h3>Erha Clinic</h3>
+                    <p>Kombinasi skincare dan treatment untuk kulit sehat dan glowing instan.</p>
+                    <ul class="clinic-info">
+                        <li><i class="fas fa-star"></i> 4.8 </li>
+                        <li><i class="fas fa-clock"></i> Senin - Minggu: 09:00 - 19:00</li>
+                    </ul>
+                    <a href="https://maps.app.goo.gl/Zpa1iUkcRfzDyouH6" target="_blank" class="btn-maps">Buka
+                        Lokasi</a>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <button class="slider-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+        <h2 class="section-title reveal" style="margin-top: 100px;">Interactive GIS Map</h2>
+        <div class="qgis-preview-container reveal" id="maps">
+            <div style="margin-bottom: 25px;">
+                <h2 style="font-family: 'Playfair Display'; margin-top: 10px; color: var(--accent);">Spatial
+                    Distribution Map</h2>
+                <p style="opacity: 0.6; font-size: 0.9rem;">Visualisasi teknis persebaran titik klinik kecantikan
+                    berdasarkan analisis buffer dan densitas.</p>
+            </div>
+
+            <div class="qgis-img-wrapper">
+                <img src="assets/klinik kecantikan baru.png" alt="Layout Peta QGIS">
+            </div>
+
+            <div class="map-caption">
+                <div style="font-size: 0.8rem; color: var(--primary);">
+                    Projection: WGS 84 / UTM zone 49S
+                </div>
+            </div>
+        </div>
+
+        <div class="qgis-preview-container reveal">
+            <div id="map" class="reveal"></div>
+            <br>
+            <div style="text-align: center; margin-bottom: 30px;">
+                <a href="data/peta.html" target="_blank" class="btn-open-webgis">
+                    <i class="fas fa-external-link-alt"></i> Buka Web GIS Fullscreen
+                </a>
+            </div>
+        </div>
+        <div class="guide-box reveal">
+            <div class="guide-step">
+                <i class="fas fa-mouse-pointer"></i>
+                <h4>Klik Marker</h4>
+                <p>Pilih titik pada peta untuk melihat detail nama klinik dan informasi singkatnya.</p>
+            </div>
+            <div class="guide-step">
+                <i class="fas fa-search-location"></i>
+                <h4>Cari Layanan</h4>
+                <p>Gunakan bar pencarian di atas untuk memfilter klinik berdasarkan kebutuhan spesifik Anda.</p>
+            </div>
+            <div class="guide-step">
+                <i class="fas fa-route"></i>
+                <h4>Navigasi</h4>
+                <p>Klik 'Buka Lokasi' pada kartu untuk langsung terhubung dengan Google Maps.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technology Stack Section -->
+    <div class="container" id="tools">
+        <div class="tech-stack-section reveal">
+            <h2 style="font-family: 'Playfair Display'; font-size: 1.1rem; margin-bottom: 3px; color: var(--accent);">
+                <i class="fas fa-tools" style="color: var(--primary); margin-right: 6px; font-size: 0.9rem;"></i>
+                Technology Stack
+            </h2>
+            <p style="opacity: 0.5; font-size: 0.65rem; margin-bottom: 0;">
+                Tools yang digunakan
+            </p>
+
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>QGIS</h4>
+                    <p>Desktop GIS untuk analisis dan visualisasi spasial</p>
+                </div>
+
+                <div class="tech-item">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Leaflet.js</h4>
+                    <p>Library JavaScript untuk interactive web maps</p>
+                </div>
+
+                <div class="tech-item">
+                    <i class="fas fa-code-branch"></i>
+                    <h4>qgis2web</h4>
+                    <p>Plugin export QGIS ke web map</p>
+                </div>
+
+                <div class="tech-item">
+                    <i class="fas fa-globe"></i>
+                    <h4>Google Maps</h4>
+                    <p>Integration navigasi & geocoding</p>
+                </div>
+
+                <div class="tech-item">
+                    <i class="fas fa-layer-group"></i>
+                    <h4>Spatial Data</h4>
+                    <p>Data primer & sekunder klinik</p>
+                </div>
+
+                <div class="tech-item">
+                    <i class="fas fa-code"></i>
+                    <h4>VS Code</h4>
+                    <p>Code editor & development environment</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="padding: 60px 20px 40px; text-align: center; background: #080d1a; margin-top: 80px;">
+        <div class="logo" style="font-size: 1.5rem;">BeautyMap</div>
+
+        <div style="margin: 30px 0 20px;">
+            <p style="opacity: 0.7; font-size: 0.85rem; margin-bottom: 8px;">
+                <i class="fas fa-user-graduate" style="color: var(--primary); margin-right: 8px;"></i>
+                Dibuat oleh <strong style="color: var(--accent);">Belia Farensa Anindya</strong>
+            </p>
+            <p style="opacity: 0.5; font-size: 0.8rem;">Teknik Informatika / Institut ASIA Malang</p>
+            <p style="opacity: 0.4; font-size: 0.75rem; margin-top: 5px;">Project Web GIS - Pemetaan Klinik Kecantikan
+            </p>
+        </div>
+
+
+        <p
+            style="opacity: 0.4; font-size: 0.75rem; margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+            © 2026 BeeCrafted for Professional Beauty Standards — Kelurahan Oro-Oro Dowo
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="assets/script.js"></script>
+</body>
+
+</html>
